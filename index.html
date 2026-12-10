@@ -59,11 +59,6 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;f
 .lede{margin:8px 0 0;font-size:clamp(18px,1.5vw,21px);line-height:1.45;letter-spacing:-.012em;color:var(--muted);max-width:34ch}
 
 
-/* a pause, for anyone who wants the page still */
-.pz{position:absolute;left:clamp(16px,3.2vw,50px);z-index:4;appearance:none;background:none;margin:0;padding:0;cursor:pointer;width:36px;height:36px;border-radius:50%;border:1px solid #D0CCC3;display:grid;place-items:center;color:var(--muted);opacity:0;transition:opacity .8s,color .2s,border-color .2s}
-.in .pz{opacity:1}
-.pz:hover{color:var(--navy-ink);border-color:var(--navy-ink)}
-.pz svg{width:14px;height:14px;fill:currentColor;stroke:none}
 @keyframes draw{to{stroke-dashoffset:0}}
 /* New York, connected: the skyline engraved, and the introductions that run across it */
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -170,7 +165,6 @@ footer a:hover{color:var(--navy-ink)}
     </div>
   </div>
   <p class="sr">The New York skyline and the Brooklyn Bridge, drawn in ink, with fine threads arcing between the towers.</p>
-  <button type="button" class="pz" id="pz" aria-label="Pause the animation"><svg viewBox="0 0 16 16" id="pzIco"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg></button>
   <footer>
   <div class="wrap ftr">
     <span>© 2026 Kendrow LLC. All rights reserved.</span>
@@ -209,7 +203,7 @@ footer a:hover{color:var(--navy-ink)}
 })();
 {
 const $ = s => document.querySelector(s);
-const hero = $('#home'), stage = $('#stage'), copy = $('#copy'), pz = $('#pz');
+const hero = $('#home'), stage = $('#stage'), copy = $('#copy');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
@@ -254,18 +248,20 @@ function outline(k, w, h) {
 }
 let rr = 21; const rr1 = () => (rr = rr * 16807 % 2147483647) / 2147483647;
 let TOWERS = [], NODES = [];
-let dpr = 1, W = 0, H = 0, narrow = false, base = 0, px = 1, copyR = 0, copyB = 0;
+let dpr = 1, W = 0, CL = 0, CW = 0, H = 0, narrow = false, base = 0, px = 1, copyR = 0, copyB = 0;
 const cv = $('#scene'), ctx = cv.getContext('2d'), city = document.createElement('canvas'), cx = city.getContext('2d');
 function layout() {
   BAND = hero.querySelector('footer').offsetHeight;
   W = hero.clientWidth; narrow = W < 900;
   dpr = Math.min(2, window.devicePixelRatio || 1);
   const cr = copy.getBoundingClientRect(), hr = hero.getBoundingClientRect(); copyR = cr.right - hr.left; copyB = cr.bottom - hr.top;
+  // the city stays inside the page's margins: from where the words begin to where "Sign in" ends (Tom, December 9, 2026); a phone's runs edge to edge
+  const wrap = copy.closest('.wrap'), wr = wrap.getBoundingClientRect(), ws = getComputedStyle(wrap);
+  CL = narrow ? 0 : Math.round(wr.left - hr.left + parseFloat(ws.paddingLeft)); CW = narrow ? W : Math.round(wr.right - hr.left - parseFloat(ws.paddingRight));
   if (narrow) { const cityH = clamp(W * .95, 300, 520); base = copyB + 40 + cityH; H = Math.round(base + 72 + BAND); hero.style.height = H + 'px'; px = (cityH - 30) / 541; }
   else { hero.style.height = ''; H = hero.clientHeight; base = H - BAND - clamp(H * .17, 110, 160); px = (base - 112) / 541; }
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); city.width = cv.width; city.height = cv.height;
   build(); engrave();
-  pz.style.top = (H - BAND - 54) + 'px';
 }
 // the city: the landmarks where they stand, and ordinary New York between them, low beside the words
 function build() {
@@ -273,12 +269,13 @@ function build() {
   const m = px, xLo = narrow ? 0 : copyR + 10;
   const capAt = x => narrow || x > copyR + 40 ? Infinity : (base - copyB - 30) / m;   // keep clear of the words
   const fit = f => narrow ? f * 1.4 - .42 : f;
-  for (const t of MARKS) { const x = fit(t.f) * W - t.w * m / 2; if (x < -t.w * m || x > W) continue; TOWERS.push({x, w: t.w * m, h: Math.min(t.h, capAt(x)) * m, k: t.k, d: t.d, lm: true}); }
+  for (const t of MARKS) { const x = Math.min(fit(t.f) * CW - t.w * m / 2, CW - t.w * m); if (x < -t.w * m) continue; TOWERS.push({x, w: t.w * m, h: Math.min(t.h, capAt(x)) * m, k: t.k, d: t.d, lm: true}); }
   // ordinary towers and walk-ups: two rows, the farther one taller and paler
   for (const d of [2, 1, 0]) {
-    let x = -20;
-    while (x < W + 20) {
-      const w = (narrow ? 18 : 26) + rr1() * (d ? 60 : 50), f = x / W, near = TOWERS.some(t => t.lm && Math.abs(t.x + t.w / 2 - (x + w / 2)) < 50);
+    let x = narrow ? -20 : CL;
+    // the last one meets the margin, with no sliver beside it
+    while (x < CW - (narrow ? -20 : 6)) {
+      const w0 = (narrow ? 18 : 26) + rr1() * (d ? 60 : 50), w = narrow || CW - x - w0 * m > 24 * m ? w0 : (CW - x) / m, f = x / CW, near = TOWERS.some(t => t.lm && Math.abs(t.x + t.w / 2 - (x + w / 2)) < 50);
       let hm = (d === 2 ? 140 + rr1() * 200 : d ? 80 + rr1() * 160 : 40 + rr1() * 130) * (f > .4 || narrow ? 1 : d === 2 ? .7 : .55) * (near ? .8 : 1);
       hm = Math.min(hm, capAt(x), capAt(x + w * m));
       const k = d === 2 ? (rr1() < .3 ? 'step' : 'flat') : hm < 110 && rr1() < .45 ? 'tank' : rr1() < .2 ? 'step' : rr1() < .2 ? 'slant' : 'flat';
@@ -376,7 +373,7 @@ function engrave() {
 // the Brooklyn Bridge, in front: a stone tower with its two pointed arches, the cables, the hangers, the fan of stays
 let BR = null;
 function bridgeAt() {
-  const m = px * 1.2, th = 84 * m, tw = 24 * m, tx = narrow ? W * .24 : Math.max(copyR + 70, W * .42), deck = base + 12 * px;
+  const m = px * 1.2, th = 84 * m, tw = 24 * m, tx = narrow ? W * .24 : Math.max(copyR + 70, CW * .42), deck = base + 12 * px;
   return {tx, tw, th, deck, top: deck - th, left: Math.max(-20, tx - 330 * px), right: tx + tw + 300 * px};
 }
 function bridge(c) {
@@ -444,21 +441,19 @@ function draw(reveal) {
 }
 /* ---------- the clock ---------- */
 const REVEAL = 1900, CYCLE = 5200;
-let running = false, paused = false, last = 0, booted = false, it = 0, hotN = 0;
+let running = false, last = 0, booted = false, it = 0, hotN = 0;
 function tick(now) {
   if (!running) return;
   const dt = Math.min(100, now - (last || now)); last = now; it += dt;
   if (it > 300 && !hero.classList.contains('in')) { hero.classList.add('in'); document.body.classList.remove('boot'); }
-  if (!paused) {
-    tNow += dt;
-    const live = tNow - REVEAL;
-    if (live > 0) {
-      // the city keeps connecting; every few seconds one introduction is drawn brighter
-      while (spawnAt < live) { const [a, b] = pick(false); const A = arcBetween(a, b, false); A.gold = Math.random() < .35; A.t0 = REVEAL + spawnAt; ARCS.push(A); spawnAt += 560 + Math.random() * 620; }
-      const k = Math.floor((live + 400) / CYCLE);
-      if (k + 1 > hotN) { hotN = k + 1; const [a, b] = pick(true); const A = arcBetween(a, b, true); A.t0 = tNow; ARCS.push(A); }
-      ARCS = ARCS.filter(A => tNow - A.t0 < A.life);
-    }
+  tNow += dt;
+  const live = tNow - REVEAL;
+  if (live > 0) {
+    // the city keeps connecting; every few seconds one introduction is drawn brighter
+    while (spawnAt < live) { const [a, b] = pick(false); const A = arcBetween(a, b, false); A.gold = Math.random() < .35; A.t0 = REVEAL + spawnAt; ARCS.push(A); spawnAt += 560 + Math.random() * 620; }
+    const k = Math.floor((live + 400) / CYCLE);
+    if (k + 1 > hotN) { hotN = k + 1; const [a, b] = pick(true); const A = arcBetween(a, b, true); A.t0 = tNow; ARCS.push(A); }
+    ARCS = ARCS.filter(A => tNow - A.t0 < A.life);
   }
   draw(seg(tNow, 150, REVEAL));
   requestAnimationFrame(tick);
@@ -473,17 +468,12 @@ function still() {   // with motion turned off: the city, a few threads, one dra
 function boot() {
   if (booted) return; booted = true;
   layout();
-  if (RM) { hero.classList.add('in'); document.body.classList.remove('boot'); pz.hidden = true; still(); return; }
+  if (RM) { hero.classList.add('in'); document.body.classList.remove('boot'); still(); return; }
   new IntersectionObserver(es => { for (const e of es) { if (e.isIntersecting) start(); else running = false; } }).observe(hero);
   document.addEventListener('visibilitychange', () => { if (document.hidden) running = false; else start(); });
 }
 (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(boot);
 
-pz.addEventListener('click', () => {
-  paused = !paused; hero.classList.toggle('paused', paused);
-  pz.setAttribute('aria-label', paused ? 'Play the animation' : 'Pause the animation');
-  $('#pzIco').innerHTML = paused ? '<path d="M4.5 2.8v10.4L13 8z"/>' : '<rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/>';
-});
 let rt = 0, lw = innerWidth, lh = innerHeight;
 addEventListener('resize', () => {
   if (innerWidth === lw && Math.abs(innerHeight - lh) < 160) return;   // a phone's address bar, not a new size
