@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kendrow | Coming soon</title>
-<meta name="description" content="Kendrow. Know your worth. Keep it private. Let the right offer find you. Coming soon.">
-<meta property="og:title" content="Kendrow: What would it take?">
-<meta property="og:description" content="Know your worth. Keep it private. Let the right offer find you.">
+<title>Kendrow | Intelligence for the world of work</title>
+<meta name="description" content="Kendrow. Intelligence for the world of work. Building the intelligence layer for how people and organizations evolve.">
+<meta property="og:title" content="Kendrow: Intelligence for the world of work">
+<meta property="og:description" content="Building the intelligence layer for how people and organizations evolve.">
 <meta property="og:url" content="https://kendrow.com">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F9F8F5">
@@ -35,6 +35,9 @@ a{color:inherit}
 .brand{display:inline-flex;color:inherit}
 .brand svg{height:23px;width:auto;display:block}
 .boot .hdr{opacity:0}
+/* "Sign in": quiet, top right, into the platform's own sign-in */
+.member{margin-left:auto;font-size:15px;font-weight:500;color:var(--navy-ink);text-decoration:none;padding:8px 14px;border:1px solid #D0CCC3;border-radius:10px;background:rgba(255,255,255,.7);transition:border-color .15s}
+.member:hover{border-color:var(--navy-ink)}
 
 /* the stage */
 .hero{position:relative;height:100svh;min-height:700px;background:var(--cream);color:var(--navy-ink);overflow:hidden;isolation:isolate}
@@ -46,23 +49,15 @@ a{color:inherit}
 .copy>*{opacity:0;translate:0 22px;transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1)}
 .in .copy>*{opacity:1;translate:none}
 .in .copy>:nth-child(2){transition-delay:.1s}.in .copy>:nth-child(3){transition-delay:.2s}.in .copy>:nth-child(4){transition-delay:.28s}.in .copy>:nth-child(5){transition-delay:.36s}
-h1{margin:0;font-size:clamp(50px,6.2vw,104px);font-weight:500;letter-spacing:-.05em;line-height:.95}
+h1{margin:0;font-size:clamp(44px,5.7vw,94px);font-weight:500;letter-spacing:-.045em;line-height:.98}
 h1 span{display:block}
-h1 .q{position:relative;width:max-content}
-h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.2em;letter-spacing:-.025em;line-height:.92;padding:0 .08em .06em 0}
-.thr{position:absolute;left:-1%;bottom:-.17em;width:150%;height:.36em;overflow:visible;pointer-events:none}
-.thr path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
-.in .thr path{animation:draw 1.5s cubic-bezier(.5,0,.2,1) .5s forwards}
-.thr .t1{stroke:var(--terra);stroke-width:1.7}
-.thr .t2{stroke:var(--gold);stroke-width:1.3;animation-delay:.65s!important}
-.thr .t3{stroke:var(--navy-ink);stroke-width:1.1;opacity:.45;animation-delay:.8s!important}
+h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.15em;letter-spacing:-.02em;line-height:.95;padding:0 .08em .05em 0}
 .lede{margin:8px 0 0;font-size:clamp(18px,1.5vw,21px);line-height:1.45;letter-spacing:-.012em;color:var(--muted);max-width:34ch}
 
 
-@keyframes draw{to{stroke-dashoffset:0}}
 /* the ribbon: three bands, navy, gold and rust, one loop. Multiplied onto the page so its paper is the page's own */
 .art{position:absolute;z-index:1;right:max(clamp(16px,3.2vw,50px),calc((100% - 1560px) / 2 + clamp(16px,3.2vw,50px)));top:calc(50% - var(--band,66px) / 2);
-  width:min(56vw,calc(100svh - 170px),860px);aspect-ratio:1;translate:4% -50%;mix-blend-mode:multiply;pointer-events:none;
+  width:min(52vw,calc(100svh - 170px),860px);aspect-ratio:1;translate:4% -50%;mix-blend-mode:multiply;pointer-events:none;
   -webkit-mask-image:radial-gradient(closest-side at 52% 47%,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side at 52% 47%,#000 82%,transparent 100%)}
 .art-in{position:relative;width:100%;height:100%;isolation:isolate;opacity:0;scale:.965;transition:opacity 2.2s cubic-bezier(.2,.7,.2,1) .25s,scale 2.8s cubic-bezier(.2,.7,.2,1) .25s}
 .in .art-in{opacity:1;scale:1}
@@ -80,7 +75,7 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;f
 }
 
 @media (max-width:899px){
-  .hero{height:auto;min-height:100svh}
+  .hero{height:auto;min-height:0}
   .copy{padding-top:112px;width:auto}
 }
 @media (max-width:600px){
@@ -88,21 +83,7 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;f
 }
 @media (prefers-reduced-motion:reduce){
   .copy>*{transition:none!important}
-  .thr path{stroke-dashoffset:0;animation:none!important}
 }
-.soon{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;color:var(--muted);border:1px solid #D0CCC3;border-radius:999px;padding:6px 14px 6px 12px;background:rgba(255,255,255,.6)}
-.soon i{width:8px;height:8px;border-radius:50%;background:var(--terra);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(180,88,58,.45)}70%,100%{box-shadow:0 0 0 8px rgba(180,88,58,0)}}
-h1{font-size:clamp(46px,6.9vw,108px);letter-spacing:-.05em;line-height:.96;font-weight:500}
-h1 span{display:block}
-h1 .q{position:relative;width:max-content;max-width:100%}
-h1 .q em{display:block;font-family:"Instrument Serif","Iowan Old Style",Georgia,serif;font-style:italic;font-weight:400;font-size:1.2em;letter-spacing:-.025em;line-height:.92;padding:0 .08em .06em 0}
-.hero-thr{position:absolute;left:-1%;bottom:-.17em;width:150%;height:.36em;overflow:visible;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 100%);mask-image:linear-gradient(90deg,#000 55%,transparent 100%)}
-.hero-thr path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0;animation:thrDraw 1.5s cubic-bezier(.5,0,.2,1) .55s both}
-.hero-thr .t1{stroke:#B4583A;stroke-width:1.6}
-.hero-thr .t2{stroke:#B8893E;stroke-width:1.3;animation-delay:.7s}
-.hero-thr .t3{stroke:var(--navy-ink);stroke-width:1.1;opacity:.45;animation-delay:.85s}
-@keyframes thrDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .lede{font-size:clamp(18px,1.6vw,22px);letter-spacing:-.012em;line-height:1.45;color:var(--muted);margin-top:6px;max-width:60ch}
 /* the line and the email field share one width: the field runs to the end of the line */
 .lj{display:grid;gap:26px;width:fit-content;max-width:100%}
@@ -139,7 +120,7 @@ footer a:hover{color:var(--navy-ink)}
   .signup button{height:48px;font-size:16px;border-radius:12px}
   .form-msg{padding-left:2px}
 }
-@media (prefers-reduced-motion: reduce){ .soon i,.rise,.hero-thr path,.art-in img,.art-in i{animation:none} .art-in{transition:none} }
+@media (prefers-reduced-motion: reduce){ .rise,.art-in img,.art-in i{animation:none} .art-in{transition:none} }
 </style>
 <noscript><style>.copy>*,.art-in{opacity:1!important;translate:none!important;scale:1!important}.boot .hdr{opacity:1}</style></noscript>
 </head>
@@ -149,6 +130,7 @@ footer a:hover{color:var(--navy-ink)}
 <header class="hdr" id="hdr">
   <div class="hdr-in">
     <a class="brand" href="/" aria-label="Kendrow"><svg viewBox="0 0 4296 749" aria-hidden="true"><use href="#k-wm"/></svg></a>
+    <a class="member" href="https://app.kendrow.com/signin">Sign in</a>
   </div>
 </header>
 
@@ -162,16 +144,15 @@ footer a:hover{color:var(--navy-ink)}
 
   <div class="wrap">
     <div class="copy" id="copy">
-      <p class="soon"><i aria-hidden="true"></i>Coming soon</p>
-      <h1><span>What would</span><span class="q"><em>it take?</em><svg class="thr" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="thrG"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="thrM" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="40"><rect width="400" height="40" fill="url(#thrG)"/></mask></defs><g mask="url(#thrM)"><path class="t1" pathLength="1" d="M2 22 C 70 6, 150 34, 232 18 S 352 8, 398 20"/><path class="t2" pathLength="1" d="M2 27 C 80 14, 156 36, 240 22 S 350 16, 398 14"/><path class="t3" pathLength="1" d="M2 17 C 64 24, 140 8, 226 26 S 356 26, 398 26"/></g></svg></span></h1>
+      <h1><span>Intelligence for the</span><em>world of work.</em></h1>
       <div class="lj">
-      <p class="lede">Know your worth. Keep it private. Let the right offer find you.</p>
+      <p class="lede">Building the intelligence layer for how people and organizations evolve.</p>
       <div class="join">
         <form class="signup" id="signup" novalidate>
-        <label class="sr" for="email">Your email</label>
-        <input id="email" name="email" type="email" placeholder="Your email" autocomplete="email" required>
+        <label class="sr" for="email">Your email address</label>
+        <input id="email" name="email" type="email" placeholder="Your email address" autocomplete="email" required>
         <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit">Tell me when it opens</button>
+        <button type="submit">Request access</button>
         </form>
         <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
         </div>
@@ -196,7 +177,7 @@ footer a:hover{color:var(--navy-ink)}
 
 <script>
 (function(){
-  // "Tell me when it opens": the email goes on Kendrow's waitlist, through the platform (app.kendrow.com accepts it from kendrow.com).
+  // "Request access": the email goes on Kendrow's waitlist, through the platform (app.kendrow.com accepts it from kendrow.com).
   var form = document.getElementById('signup'), input = document.getElementById('email'), msg = document.getElementById('formMsg'), btn = form.querySelector('button'), busy = false;
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -207,7 +188,7 @@ footer a:hover{color:var(--navy-ink)}
     }
     form.classList.remove('err'); msg.className = 'form-msg'; msg.textContent = ''; busy = true; btn.disabled = true;
     fetch('https://app.kendrow.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: v, company: form.company.value }) })
-      .then(function(r){ if (!r.ok) throw new Error(r.status); form.reset(); msg.className = 'form-msg ok'; msg.textContent = 'Thanks. We\u2019ll email you when Kendrow opens.'; })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); form.reset(); msg.className = 'form-msg ok'; msg.textContent = 'Thank you. We\u2019ll be in touch.'; })
       .catch(function(){
       msg.className = 'form-msg err'; msg.textContent = 'That did not go through. Try again in a moment.';
       })
