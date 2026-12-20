@@ -28,7 +28,7 @@
 :root{color-scheme:light;--page:#FBFBF9;--ink:#0A1628;--night:#081730;--sub:#475265;--faint:#757B86;--line:#E4E3DE;--terra:#B4583A;
   --sans:"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
-  --gx:clamp(20px,4.6vw,84px);--pw:min(51vw,86svh)}
+  --gx:clamp(20px,4.6vw,84px);--pw:min(51vw,74svh)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--page)}
 body{color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
@@ -38,23 +38,22 @@ a{color:inherit}
 .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* one screen: the words on the left, the room on the right; the room's width follows the screen's height on wide screens,
-   so the empty chair is never cropped away */
+   close to the photograph's own shape, so the whole table and the empty chair show (Tom, December 20, 2026) */
 .page{display:grid;grid-template-columns:minmax(0,1fr) var(--pw);grid-template-rows:auto 1fr auto;grid-template-areas:"top room" "copy room" "foot room";
   height:100svh;min-height:600px}
 .top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px;padding:0 var(--gx);padding-top:env(safe-area-inset-top)}
 .brand{display:inline-flex;color:var(--ink)}
 .brand svg{height:23px;width:auto;display:block}
-.signin{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:500;letter-spacing:-.01em;text-decoration:none;color:var(--ink);padding:8px 0}
-.signin .ico{width:16px;height:16px;stroke-width:1.6;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
-.signin:hover .ico{transform:translate(2px,-2px)}
 
 .copy{grid-area:copy;align-self:center;padding:24px var(--gx) 4svh;container-type:inline-size}
+.soon{display:inline-flex;align-items:center;gap:9px;margin:0 0 clamp(16px,1.6vw,26px);font-size:clamp(14px,1.05vw,16px);font-weight:500;letter-spacing:-.005em;color:var(--sub)}
+.soon i{width:7px;height:7px;border-radius:50%;background:var(--terra)}
 h1{margin:0;color:var(--ink);font-weight:400}
 h1 span,h1 em{display:block;white-space:nowrap}
 h1 span{font-family:var(--sans);font-weight:500;font-size:var(--hs);letter-spacing:-.062em;line-height:.9;margin-left:-.045em}
 h1 em{font-family:var(--serif);font-style:italic;font-size:calc(var(--hs) * 1.1);letter-spacing:-.018em;line-height:.98;margin-left:-.05em;padding-right:.06em}
-.copy{--hs:min(23.5cqi,24svh,270px)}
-.lede{margin:clamp(22px,2.1vw,34px) 0 0;max-width:19em;font-size:clamp(19px,4.3cqi,27px);line-height:1.3;letter-spacing:-.014em;color:var(--sub);text-wrap:balance}
+.copy{--hs:min(8.2vw,19cqi,18svh,200px)}
+.lede{margin:clamp(22px,2.1vw,34px) 0 0;max-width:19em;font-size:clamp(19px,1.6vw,26px);line-height:1.3;letter-spacing:-.014em;color:var(--sub);text-wrap:balance}
 
 /* "Request access": a button, which opens into the email field in its place */
 .ask{margin-top:clamp(28px,2.4vw,38px);display:grid;gap:10px;justify-items:start}
@@ -91,19 +90,19 @@ h1 em{font-family:var(--serif);font-style:italic;font-size:calc(var(--hs) * 1.1)
 .room{grid-area:room;position:relative;margin:0;overflow:hidden;background:#C9C6C1}
 .room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 96%;display:block;transform-origin:50% 96%;
   animation:push 22s cubic-bezier(.45,.05,.55,.95) infinite alternate;will-change:transform}
-@keyframes push{from{transform:scale(1)}to{transform:scale(1.035)}}
+@keyframes push{from{transform:scale(1)}to{transform:scale(1.02)}}
 
 /* the words arrive with the type, quickly; the picture is there from the start */
 .top,.copy>*,.foot{transition:opacity .6s cubic-bezier(.2,.7,.2,1),translate .6s cubic-bezier(.2,.7,.2,1)}
 .boot .top,.boot .foot{opacity:0}
 .boot .copy>*{opacity:0;translate:0 10px}
-.copy>:nth-child(2){transition-delay:.06s}.copy>:nth-child(3){transition-delay:.12s}
+.copy>:nth-child(2){transition-delay:.05s}.copy>:nth-child(3){transition-delay:.1s}.copy>:nth-child(4){transition-delay:.15s}
 
 /* phones: the words, then the room, then the footer */
 @media (max-width:699px){
   .page{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;grid-template-areas:"top" "copy" "room" "foot";height:auto;min-height:100svh}
   .top{height:auto;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:6px}
-  .copy{align-self:start;padding:clamp(16px,4.5vw,32px) var(--gx) 30px;--hs:min(25cqi,150px)}
+  .copy{align-self:start;padding:clamp(16px,4.5vw,32px) var(--gx) 30px;--hs:min(22cqi,130px)}
   .lede{margin-top:18px}
   .ask{margin-top:24px}
   .lede{font-size:clamp(19px,5.1cqi,24px)}
@@ -120,7 +119,7 @@ h1 em{font-family:var(--serif);font-style:italic;font-size:calc(var(--hs) * 1.1)
   .signup.err input{border-color:#A6263E}
   .signup button{height:54px;border-radius:8px;font-size:16px}
 }
-@media (max-height:640px) and (min-width:700px){ .copy{--hs:min(23.5cqi,20svh)} }
+@media (max-height:640px) and (min-width:700px){ .copy{--hs:min(8.2vw,19cqi,17svh)} }
 @media (prefers-reduced-motion:reduce){
   .room img{animation:none}
   .top,.copy>*,.foot{transition:none}
@@ -134,9 +133,9 @@ h1 em{font-family:var(--serif);font-style:italic;font-size:calc(var(--hs) * 1.1)
 <div class="page">
   <header class="top">
     <a class="brand" href="/" aria-label="Kendrow"><svg viewBox="0 0 4296 749" aria-hidden="true"><use href="#k-wm"/></svg></a>
-    <a class="signin" href="https://app.kendrow.com/signin">Sign in<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </header>
   <main class="copy">
+    <p class="soon"><i aria-hidden="true"></i>Coming soon</p>
     <h1><span>Read</span> <em>the room</em></h1>
     <p class="lede">A private intelligence network for the evolving world of work.</p>
     <div class="ask">
@@ -167,8 +166,13 @@ h1 em{font-family:var(--serif);font-style:italic;font-size:calc(var(--hs) * 1.1)
 (function(){
   'use strict';
   var KEEP = false;
-  // signed out here: a copy of a profile this browser kept from an earlier session is cleared, as the platform page does on sign-out
-  if (KEEP) try { localStorage.removeItem('kendrow.platform.v1'); } catch (e) {}
+  // signed out here: a copy of a profile this browser kept from an earlier session is cleared, as the platform page does on sign-out.
+  // Kendrow is by invitation (Tom, December 20, 2026): Sign in shows only where someone has signed in before (the platform marks the
+  // browser, kendrow.member); an invitation links straight to the sign-in page
+  if (KEEP) try {
+    localStorage.removeItem('kendrow.platform.v1');
+    if (localStorage.getItem('kendrow.member')) document.getElementById('signin').hidden = false;
+  } catch (e) {}
   var d = document, open = d.getElementById('open'), form = d.getElementById('signup'), input = d.getElementById('email'),
       msg = d.getElementById('formMsg'), send = form.querySelector('button'), busy = false;
   // the words come in once the type is ready, or after half a second at most
