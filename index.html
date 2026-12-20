@@ -3,225 +3,207 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kendrow | Intelligence for the world of work</title>
-<meta name="description" content="Kendrow. Intelligence for the world of work. Building the intelligence layer for how people and organizations evolve.">
-<meta property="og:title" content="Kendrow: Intelligence for the world of work">
-<meta property="og:description" content="Building the intelligence layer for how people and organizations evolve.">
-<meta property="og:url" content="https://kendrow.com">
+<title>Kendrow — Read the room</title>
+<meta name="description" content="A private intelligence network for the evolving world of work.">
+<link rel="canonical" href="https://kendrow.com/">
+<meta property="og:site_name" content="Kendrow">
+<meta property="og:title" content="Kendrow — Read the room">
+<meta property="og:description" content="A private intelligence network for the evolving world of work.">
+<meta property="og:url" content="https://kendrow.com/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#F9F8F5">
+<meta property="og:image" content="https://kendrow.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Read the room. Seen from above, five colleagues around a round table, and one empty chair.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kendrow — Read the room">
+<meta name="twitter:description" content="A private intelligence network for the evolving world of work.">
+<meta name="twitter:image" content="https://kendrow.com/assets/og.jpg">
+<meta name="theme-color" content="#FBFBF9">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 128 128'%3E%3Crect x='-14' y='-14' width='128' height='128' rx='28' fill='%23F9F8F5'/%3E%3Cpath d='M50 8 L54 8 L58 9 L61 11 L65 12 L68 14 L71 17 L74 19 L76 22 L78 25 L80 28 L82 31 L83 34 L84 38 L84 41 L85 44 L84 48 L84 51 L83 54 L82 57 L81 60 L79 63 L78 65 L76 67 L74 69 L71 71 L69 73' fill='none' stroke='%230A1628' stroke-width='15' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M87 71 L84 74 L81 77 L78 80 L75 82 L72 84 L68 85 L65 86 L61 87 L58 87 L54 87 L50 87 L47 86 L44 85 L41 84 L38 83 L35 81 L32 79 L30 77 L28 74 L26 72 L24 69 L23 66 L22 64 L21 61 L21 58 L21 55' fill='none' stroke='%23B4583A' stroke-width='15' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 71 L12 67 L11 64 L10 60 L10 56 L10 52 L11 48 L11 45 L12 41 L14 38 L16 35 L18 32 L20 29 L22 27 L25 25 L28 23 L31 21 L34 20 L37 19 L40 19 L43 18 L46 18 L49 19 L52 19 L55 20 L58 21 L60 22' fill='none' stroke='%23B8893E' stroke-width='15' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M50 8 L54 8 L58 9 L62 11 L66 13 L70 15 L73 18 L75 21 L78 24 L80 27 L82 31' fill='none' stroke='%230A1628' stroke-width='15' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
 <style>
-:root{color-scheme:light;--night:#081730;--night2:#0E2244;--line:#21375C;--mute:#AEBFD6;--faint:#7C92B0;--ink:#F1F5FB;
-  --terra:#B4583A;--terra-l:#E07A55;--gold:#B8893E;--gold-l:#E2B866;--cream:#F9F8F5;--paper:#F6F2EA;--navy-ink:#0A1628;--muted:#50545C;
+:root{color-scheme:light;--page:#FBFBF9;--ink:#0A1628;--night:#081730;--sub:#475265;--faint:#757B86;--line:#E4E3DE;--terra:#B4583A;
   --sans:"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  --gx:clamp(20px,4.6vw,84px);--pw:min(51vw,86svh)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--cream)}
-body{color:var(--navy-ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html,body{margin:0;background:var(--page)}
+body{color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-:focus-visible{outline:2px solid var(--terra-l);outline-offset:3px;border-radius:6px}
-.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:4px}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* header: light on the night, cream once the page scrolls past it */
-.hdr{position:fixed;inset:0 0 auto;z-index:20;height:72px;transition:background .35s,color .35s,box-shadow .35s,opacity .8s;color:var(--navy-ink)}
-.hdr.solid{background:color-mix(in srgb,var(--cream) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--navy-ink);box-shadow:0 1px 0 #E5E2DB}
-.hdr-in{max-width:1560px;margin:0 auto;height:100%;display:flex;align-items:center;gap:34px;padding:0 clamp(16px,3.2vw,50px)}
-.brand{display:inline-flex;color:inherit}
+/* one screen: the words on the left, the room on the right; the room's width follows the screen's height on wide screens,
+   so the empty chair is never cropped away */
+.page{display:grid;grid-template-columns:minmax(0,1fr) var(--pw);grid-template-rows:auto 1fr auto;grid-template-areas:"top room" "copy room" "foot room";
+  height:100svh;min-height:600px}
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px;padding:0 var(--gx);padding-top:env(safe-area-inset-top)}
+.brand{display:inline-flex;color:var(--ink)}
 .brand svg{height:23px;width:auto;display:block}
-.boot .hdr{opacity:0}
-/* "Sign in": quiet, top right, into the platform's own sign-in */
-.member{margin-left:auto;font-size:15px;font-weight:500;color:var(--navy-ink);text-decoration:none;padding:8px 14px;border:1px solid #D0CCC3;border-radius:10px;background:rgba(255,255,255,.7);transition:border-color .15s}
-.member:hover{border-color:var(--navy-ink)}
+.signin{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:500;letter-spacing:-.01em;text-decoration:none;color:var(--ink);padding:8px 0}
+.signin .ico{width:16px;height:16px;stroke-width:1.6;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.signin:hover .ico{transform:translate(2px,-2px)}
 
-/* the stage */
-.hero{position:relative;height:100svh;min-height:700px;background:var(--cream);color:var(--navy-ink);overflow:hidden;isolation:isolate}
-.stage{position:absolute;inset:0;will-change:transform}
-.night{position:absolute;inset:0;background:radial-gradient(55% 65% at 74% 44%,rgba(184,137,62,.09),rgba(249,248,245,0) 70%),linear-gradient(180deg,#FBFAF7 0%,#F9F8F5 60%,#F3F1EC 100%)}
+.copy{grid-area:copy;align-self:center;padding:24px var(--gx) 4svh;container-type:inline-size}
+h1{margin:0;color:var(--ink);font-weight:400}
+h1 span,h1 em{display:block;white-space:nowrap}
+h1 span{font-family:var(--sans);font-weight:500;font-size:var(--hs);letter-spacing:-.062em;line-height:.9;margin-left:-.045em}
+h1 em{font-family:var(--serif);font-style:italic;font-size:calc(var(--hs) * 1.1);letter-spacing:-.018em;line-height:.98;margin-left:-.05em;padding-right:.06em}
+.copy{--hs:min(23.5cqi,24svh,270px)}
+.lede{margin:clamp(22px,2.1vw,34px) 0 0;max-width:19em;font-size:clamp(19px,4.3cqi,27px);line-height:1.3;letter-spacing:-.014em;color:var(--sub);text-wrap:balance}
 
-.wrap{position:relative;z-index:3;max-width:1560px;margin:0 auto;padding:0 clamp(16px,3.2vw,50px)}
-.copy{padding-top:clamp(124px,18vh,200px);display:grid;gap:24px;justify-items:start;width:max-content;max-width:100%}
-.copy>*{opacity:0;translate:0 22px;transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1)}
-.in .copy>*{opacity:1;translate:none}
-.in .copy>:nth-child(2){transition-delay:.1s}.in .copy>:nth-child(3){transition-delay:.2s}.in .copy>:nth-child(4){transition-delay:.28s}.in .copy>:nth-child(5){transition-delay:.36s}
-h1{margin:0;font-size:clamp(44px,5.7vw,94px);font-weight:500;letter-spacing:-.045em;line-height:.98}
-h1 span{display:block}
-h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.15em;letter-spacing:-.02em;line-height:.95;padding:0 .08em .05em 0}
-.lede{margin:8px 0 0;font-size:clamp(18px,1.5vw,21px);line-height:1.45;letter-spacing:-.012em;color:var(--muted);max-width:34ch}
-
-
-/* the ribbon: three bands, navy, gold and rust, one loop. Multiplied onto the page so its paper is the page's own */
-.art{position:absolute;z-index:1;right:max(clamp(16px,3.2vw,50px),calc((100% - 1560px) / 2 + clamp(16px,3.2vw,50px)));top:calc(50% - var(--band,66px) / 2);
-  width:min(52vw,calc(100svh - 170px),860px);aspect-ratio:1;translate:4% -50%;mix-blend-mode:multiply;pointer-events:none;
-  -webkit-mask-image:radial-gradient(closest-side at 52% 47%,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side at 52% 47%,#000 82%,transparent 100%)}
-.art-in{position:relative;width:100%;height:100%;isolation:isolate;opacity:0;scale:.965;transition:opacity 2.2s cubic-bezier(.2,.7,.2,1) .25s,scale 2.8s cubic-bezier(.2,.7,.2,1) .25s}
-.in .art-in{opacity:1;scale:1}
-.art-in img{display:block;width:100%;height:100%;animation:drift 19s ease-in-out infinite alternate}
-/* light moving slowly across the paper: screened inside the picture, so it brightens the bands and leaves the page alone */
-.art-in i{position:absolute;inset:0;mix-blend-mode:screen;background:linear-gradient(112deg,rgba(255,246,228,0) 40%,rgba(255,246,228,.34) 50%,rgba(255,246,228,0) 60%) no-repeat;background-size:300% 100%;
-  animation:sheen 13s cubic-bezier(.45,0,.25,1) 2.4s infinite}
-@keyframes drift{0%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}50%{transform:translate3d(-.6%,-1.3%,0) rotate(-1.4deg) scale(1.012)}100%{transform:translate3d(.5%,-.4%,0) rotate(.9deg) scale(1.006)}}
-@keyframes sheen{0%{background-position:100% 0}55%,100%{background-position:0 0}}
-.scrim{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(249,248,245,.9) 0%,rgba(249,248,245,.55) 30%,rgba(249,248,245,0) 48%)}
-@media (max-width:899px){
-  .scrim{display:none}
-  .hero{padding-bottom:calc(min(88vw,520px) + var(--band,66px) + 40px)}
-  .art{top:auto;right:auto;left:50%;bottom:calc(var(--band,66px) + 16px);translate:-50% 0;width:min(88vw,520px)}
-}
-
-@media (max-width:899px){
-  .hero{height:auto;min-height:0}
-  .copy{padding-top:112px;width:auto}
-}
-@media (max-width:600px){
-  .copy{gap:18px}
-}
-@media (prefers-reduced-motion:reduce){
-  .copy>*{transition:none!important}
-}
-.lede{font-size:clamp(18px,1.6vw,22px);letter-spacing:-.012em;line-height:1.45;color:var(--muted);margin-top:6px;max-width:60ch}
-/* the line and the email field share one width: the field runs to the end of the line */
-.lj{display:grid;gap:26px;width:fit-content;max-width:100%}
-.join{display:grid;gap:8px;width:100%;margin-top:6px}
-.signup{display:flex;align-items:center;gap:6px;padding:5px;border:1px solid #D0CCC3;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(24,20,12,.05),0 18px 34px -22px rgba(24,20,12,.35);transition:border-color .15s,box-shadow .15s}
-.signup:focus-within{border-color:var(--terra);box-shadow:0 0 0 4px rgba(180,88,58,.16)}
+/* "Request access": a button, which opens into the email field in its place */
+.ask{margin-top:clamp(28px,2.4vw,38px);display:grid;gap:10px;justify-items:start}
+.cta{display:inline-flex;align-items:center;gap:22px;height:56px;padding:0 24px 0 28px;border:0;border-radius:8px;background:var(--ink);color:#fff;
+  font:inherit;font-size:16.5px;font-weight:500;letter-spacing:-.01em;cursor:pointer;transition:background-color .2s}
+.cta .ico{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.cta:hover{background:#18284A}
+.cta:hover .ico{transform:translateX(3px)}
+.cta:active{background:#050D1A}
+.signup{display:flex;align-items:center;gap:6px;width:min(100%,468px);height:56px;padding:5px;border:1px solid #CDD1D8;border-radius:8px;background:#fff;
+  transition:border-color .15s,box-shadow .15s}
+.cta[hidden],.signup[hidden]{display:none}
+.signup.opening{animation:open .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes open{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.signup:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px rgba(10,22,40,.08)}
 .signup.err{border-color:#A6263E}
-.signup input{flex:1;min-width:0;height:40px;border:0;background:none;padding:0 6px 0 18px;font:inherit;font-size:16px;color:var(--navy-ink);outline:none}
-.signup input::placeholder{color:#767980}
-.signup button{flex:none;height:40px;padding:0 20px;border:0;border-radius:9px;background:var(--navy-ink);color:var(--cream);font:inherit;font-weight:600;font-size:15.5px;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;transition:opacity .15s,transform .15s}
-.signup button:hover{opacity:.88}
-.signup button:active{transform:scale(.98)}
-.signup button:focus-visible,footer a:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
-.form-msg{min-height:20px;padding-left:18px;font-size:13.5px;color:var(--muted)}
+.signup input{flex:1;height:100%;border:0;background:none;padding:0 8px 0 16px;font:inherit;font-size:16px;color:var(--ink);outline:none}
+.signup input::placeholder{color:#80858F}
+.signup button{flex:none;height:100%;padding:0 18px;border:0;border-radius:5px;background:var(--ink);color:#fff;font:inherit;font-size:15.5px;font-weight:500;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;transition:background-color .2s,opacity .2s}
+.signup button:hover{background:#18284A}
+.signup button:disabled{opacity:.6;cursor:default}
+.form-msg{margin:0;min-height:20px;font-size:14px;color:var(--sub)}
+.form-msg:empty{min-height:0}
 .form-msg.err{color:#A6263E}
-.form-msg a{color:inherit}
-.form-msg.ok{color:var(--navy-ink)}
+.form-msg.ok{font-size:clamp(18px,3.6cqi,22px);letter-spacing:-.012em;color:var(--ink);min-height:56px;display:flex;align-items:center}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-footer{position:relative;z-index:2;border-top:1px solid #E5E2DB;font-size:13.5px;color:#767980}
-.ftr{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:22px}
-.ftr .legal{display:flex;flex-wrap:wrap;gap:6px 18px}
-footer a{color:var(--muted);text-decoration:none}
-footer a:hover{color:var(--navy-ink)}
-/* the footer sits at the foot of the picture, as one screen */
-.hero>footer{position:absolute;inset:auto 0 0;z-index:4;background:var(--cream)}
-.copy .lede{max-width:none}
-@media (max-width:520px){
-  .join{max-width:none}
-  .signup{flex-direction:column;align-items:stretch;gap:10px;padding:0;border:0;background:none;box-shadow:none}
-  .signup:focus-within{box-shadow:none}
-  .signup input{flex:none;height:48px;padding:0 18px;border:1px solid #D0CCC3;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(24,20,12,.05);transition:border-color .15s,box-shadow .15s}
-  .signup input:focus{border-color:var(--terra);box-shadow:0 0 0 4px rgba(180,88,58,.16)}
-  .signup.err input{border-color:#A6263E}
-  .signup button{height:48px;font-size:16px;border-radius:12px}
-  .form-msg{padding-left:2px}
+
+.foot{grid-area:foot;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 20px;padding:20px var(--gx) max(24px,env(safe-area-inset-bottom));font-size:13.5px;color:var(--faint)}
+.foot .legal{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot a{color:var(--faint);text-decoration:none;transition:color .15s}
+.foot a:hover{color:var(--ink)}
+
+/* the room: edge to edge, a slow push towards the empty chair and back */
+.room{grid-area:room;position:relative;margin:0;overflow:hidden;background:#C9C6C1}
+.room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 96%;display:block;transform-origin:50% 96%;
+  animation:push 22s cubic-bezier(.45,.05,.55,.95) infinite alternate;will-change:transform}
+@keyframes push{from{transform:scale(1)}to{transform:scale(1.035)}}
+
+/* the words arrive with the type, quickly; the picture is there from the start */
+.top,.copy>*,.foot{transition:opacity .6s cubic-bezier(.2,.7,.2,1),translate .6s cubic-bezier(.2,.7,.2,1)}
+.boot .top,.boot .foot{opacity:0}
+.boot .copy>*{opacity:0;translate:0 10px}
+.copy>:nth-child(2){transition-delay:.06s}.copy>:nth-child(3){transition-delay:.12s}
+
+/* phones: the words, then the room, then the footer */
+@media (max-width:699px){
+  .page{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;grid-template-areas:"top" "copy" "room" "foot";height:auto;min-height:100svh}
+  .top{height:auto;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:6px}
+  .copy{align-self:start;padding:clamp(16px,4.5vw,32px) var(--gx) 30px;--hs:min(25cqi,150px)}
+  .lede{margin-top:18px}
+  .ask{margin-top:24px}
+  .lede{font-size:clamp(19px,5.1cqi,24px)}
+  .room{min-height:75vw}   /* at least 4:3, and more of the room on a tall phone, so the page always fills the screen */
+  .room img{object-position:50% 98%}
+  .foot{padding-top:18px}
 }
-@media (prefers-reduced-motion: reduce){ .rise,.art-in img,.art-in i{animation:none} .art-in{transition:none} }
+@media (max-width:599px){ .cta{height:54px} }
+@media (max-width:420px){
+  .signup{flex-direction:column;align-items:stretch;height:auto;gap:8px;padding:0;border:0;background:none}
+  .signup:focus-within{box-shadow:none}
+  .signup input{height:54px;flex:none;border:1px solid #CDD1D8;border-radius:8px;background:#fff}
+  .signup input:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(10,22,40,.08)}
+  .signup.err input{border-color:#A6263E}
+  .signup button{height:54px;border-radius:8px;font-size:16px}
+}
+@media (max-height:640px) and (min-width:700px){ .copy{--hs:min(23.5cqi,20svh)} }
+@media (prefers-reduced-motion:reduce){
+  .room img{animation:none}
+  .top,.copy>*,.foot{transition:none}
+  .signup.opening{animation:none}
+}
 </style>
-<noscript><style>.copy>*,.art-in{opacity:1!important;translate:none!important;scale:1!important}.boot .hdr{opacity:1}</style></noscript>
+<noscript><style>.boot .top,.boot .foot,.boot .copy>*{opacity:1;translate:none}#open{display:none}#signup[hidden]{display:flex}</style></noscript>
 </head>
 <body class="boot">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="k-wm" viewBox="76 -730 4296 749"><g transform="scale(1,-1)" fill="currentColor"><path d="M458.75 0.0 281.5 254.625H202.25L429.125 545.25H585.75L374.375 275.75L377.0 349.875L627.25 0.0ZM75.75 0.0V730.0H225.5V0.0Z M915.75 -19.25Q845.75 -19.25 792.875 4.75Q740.0 28.75 704.875 69.1875Q669.75 109.625 651.75 159.875Q633.75 210.125 633.75 263.0V282.25Q633.75 336.75 651.75 387.3125Q669.75 437.875 704.5625 477.6875Q739.375 517.5 791.0625 541.0Q842.75 564.5 909.75 564.5Q998.0 564.5 1057.9375 525.4375Q1117.875 486.375 1148.8125 423.3125Q1179.75 360.25 1179.75 287.0V234.625H697.0V322.875H1087.875L1040.25 280.75Q1040.25 331.5 1025.6875 367.375Q1011.125 403.25 982.3125 422.5Q953.5 441.75 909.75 441.75Q865.875 441.75 835.25 421.6875Q804.625 401.625 788.9375 363.8125Q773.25 326.0 773.25 272.0Q773.25 221.875 788.3125 183.875Q803.375 145.875 834.875 124.6875Q866.375 103.5 915.75 103.5Q963.125 103.5 993.25 122.125Q1023.375 140.75 1032.625 168.375H1170.125Q1158.5 112.75 1123.9375 70.25Q1089.375 27.75 1036.5625 4.25Q983.75 -19.25 915.75 -19.25Z M1255.75 0.0V545.25H1374.25V311.25H1364.75Q1364.75 394.625 1386.5625 450.375Q1408.375 506.125 1452.0625 534.3125Q1495.75 562.5 1559.625 562.5H1566.125Q1662.75 562.5 1713.125 499.8125Q1763.5 437.125 1763.5 311.875V0.0H1613.75V322.5Q1613.75 369.5 1586.5625 398.875Q1559.375 428.25 1512.125 428.25Q1464.125 428.25 1434.8125 398.3125Q1405.5 368.375 1405.5 319.0V0.0Z M2096.25 -18.0Q2038.625 -18.0 1990.9375 3.0Q1943.25 24.0 1908.375 61.6875Q1873.5 99.375 1854.625 150.0Q1835.75 200.625 1835.75 259.875V281.625Q1835.75 340.5 1853.8125 391.4375Q1871.875 442.375 1905.4375 480.6875Q1939.0 519 1986.1875 540.5Q2033.375 562.0 2091.375 562.0Q2156.125 562.0 2204.5625 534.0Q2253.0 506 2280.9375 450.75Q2308.875 395.5 2311.625 313.25L2270.375 356.625V730.0H2420.125V0.0H2301.625V228.875H2324.625Q2321.875 148.5 2291.625 93.25Q2261.375 38.0 2211.125 10.0Q2160.875 -18.0 2096.25 -18.0ZM2131.75 107.25Q2170.75 107.25 2202.9375 124.875Q2235.125 142.5 2254.75 176.1875Q2274.375 209.875 2274.375 256.5V295.0Q2274.375 340.625 2254.25 371.9375Q2234.125 403.25 2201.75 420.0Q2169.375 436.75 2131.375 436.75Q2089.0 436.75 2056.0 415.8125Q2023.0 394.875 2004.25 357.6875Q1985.5 320.5 1985.5 270.75Q1985.5 221.0 2004.4375 184.25Q2023.375 147.5 2056.5625 127.375Q2089.75 107.25 2131.75 107.25Z M2536.75 0.0V545.25H2655.25V312.75H2652.5Q2652.5 429.125 2702.125 490.8125Q2751.75 552.5 2847.25 552.5H2867.75V422.75H2828.75Q2760.625 422.75 2723.5625 386.1875Q2686.5 349.625 2686.5 280.875V0.0Z M3759.25 0.0 3861.0 527.25H4028.5L4145.75 0.0H4028.75L3909.0 524H3973.5L3866.375 0.0ZM3719.625 0.0 3719.0 123.5H3829.375L3830.0 0ZM3655.75 0.0 3508.5 545.25H3654.25L3793.125 0.0ZM4066.875 0.0 4067.5 123.5H4177.875L4177.25 0.0ZM4111.25 0.0 4234.875 545.25H4371.25L4239.625 0.0Z"/></g><path d="M3185 -509 L3197 -507 L3209 -504 L3221 -501 L3233 -498 L3244 -493 L3255 -488 L3266 -483 L3276 -477 L3286 -471 L3295 -464 L3304 -457 L3313 -449 L3321 -441 L3329 -432 L3336 -424 L3342 -414 L3348 -405 L3354 -395 L3359 -386 L3363 -376 L3367 -365 L3370 -355 L3373 -345 L3375 -334 L3377 -324 L3378 -314 L3378 -303 L3378 -293 L3377 -283 L3376 -273 L3374 -263 L3372 -253 L3369 -243 L3366 -234 L3362 -225 L3358 -216 L3353 -208 L3348 -200 L3343 -192 L3337 -185" fill="none" stroke="currentColor" stroke-width="120" stroke-linecap="round" stroke-linejoin="round"/><path d="M3389 -155 L3382 -145 L3373 -136 L3365 -127 L3356 -119 L3346 -111 L3337 -104 L3327 -97 L3317 -91 L3306 -86 L3295 -81 L3285 -77 L3274 -73 L3262 -70 L3251 -68 L3240 -66 L3229 -65 L3218 -65 L3207 -65 L3196 -65 L3185 -67 L3174 -68 L3164 -71 L3153 -74 L3143 -77 L3134 -81 L3124 -85 L3115 -90 L3106 -95 L3098 -101 L3089 -107 L3082 -114 L3074 -121 L3068 -128 L3061 -135 L3055 -143 L3050 -151 L3045 -159 L3040 -167 L3036 -176 L3032 -185" fill="none" stroke="#B4583A" stroke-width="120" stroke-linecap="round" stroke-linejoin="round"/><path d="M2981 -155 L2976 -166 L2972 -178 L2969 -190 L2966 -202 L2964 -213 L2963 -225 L2962 -237 L2962 -249 L2963 -261 L2964 -273 L2966 -284 L2968 -295 L2971 -306 L2975 -317 L2979 -328 L2983 -338 L2988 -348 L2994 -358 L3000 -367 L3006 -376 L3013 -384 L3021 -392 L3028 -399 L3036 -406 L3045 -413 L3053 -419 L3062 -425 L3071 -430 L3080 -434 L3089 -438 L3099 -441 L3108 -444 L3118 -447 L3128 -449 L3137 -450 L3147 -451 L3157 -451 L3166 -451 L3176 -450 L3185 -449" fill="none" stroke="#B8893E" stroke-width="120" stroke-linecap="round" stroke-linejoin="round"/><path d="M3185 -509 L3198 -507 L3210 -504 L3223 -501 L3235 -497 L3247 -492 L3258 -487 L3269 -481 L3280 -475 L3290 -468 L3300 -460 L3309 -452 L3318 -444 L3326 -435 L3334 -426 L3341 -417 L3347 -407" fill="none" stroke="currentColor" stroke-width="120" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
-
-<header class="hdr" id="hdr">
-  <div class="hdr-in">
+<div class="page">
+  <header class="top">
     <a class="brand" href="/" aria-label="Kendrow"><svg viewBox="0 0 4296 749" aria-hidden="true"><use href="#k-wm"/></svg></a>
-    <a class="member" href="https://app.kendrow.com/signin">Sign in</a>
-  </div>
-</header>
-
-<main>
-<section class="hero" id="home" aria-label="Kendrow">
-  <div class="stage" id="stage">
-    <div class="night" aria-hidden="true"></div>
-    <div class="art" aria-hidden="true"><div class="art-in" id="art"><picture><source type="image/webp" srcset="assets/ribbon-720.webp 720w, assets/ribbon.webp 1160w" sizes="(max-width:899px) 88vw, 56vw"><img src="assets/ribbon.jpg" width="1160" height="1160" alt="" decoding="async" fetchpriority="high"></picture><i></i></div></div>
-    <div class="scrim" aria-hidden="true"></div>
-  </div>
-
-  <div class="wrap">
-    <div class="copy" id="copy">
-      <h1><span>Intelligence for the</span><em>world of work.</em></h1>
-      <div class="lj">
-      <p class="lede">Building the intelligence layer for how people and organizations evolve.</p>
-      <div class="join">
-        <form class="signup" id="signup" novalidate>
+    <a class="signin" href="https://app.kendrow.com/signin">Sign in<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </header>
+  <main class="copy">
+    <h1><span>Read</span> <em>the room</em></h1>
+    <p class="lede">A private intelligence network for the evolving world of work.</p>
+    <div class="ask">
+      <button class="cta" id="open" type="button">Request access<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      <form class="signup" id="signup" novalidate hidden>
         <label class="sr" for="email">Your email address</label>
-        <input id="email" name="email" type="email" placeholder="Your email address" autocomplete="email" required>
+        <input id="email" name="email" type="email" placeholder="Your email address" autocomplete="email" inputmode="email" required>
         <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit">Request access</button>
-        </form>
-        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
-        </div>
-      </div>
+      </form>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
     </div>
-  </div>
-  <p class="sr">A loop of three translucent paper ribbons, navy, gold and rust, turning slowly in the light.</p>
-  <footer>
-  <div class="wrap ftr">
+  </main>
+  <figure class="room">
+    <picture>
+      <source type="image/avif" srcset="assets/room-640.avif 640w, assets/room-960.avif 960w, assets/room-1131.avif 1131w" sizes="(max-width: 699px) 100vw, 51vw">
+      <source type="image/webp" srcset="assets/room-640.webp 640w, assets/room-960.webp 960w, assets/room-1131.webp 1131w" sizes="(max-width: 699px) 100vw, 51vw">
+      <img src="assets/room-1131.jpg" srcset="assets/room-640.jpg 640w, assets/room-960.jpg 960w, assets/room-1131.jpg 1131w" sizes="(max-width: 699px) 100vw, 51vw" width="1131" height="1646" fetchpriority="high" decoding="async"
+        alt="Seen from above: five colleagues in conversation around a round glass table, and one empty cognac leather chair.">
+    </picture>
+  </figure>
+  <footer class="foot">
     <span>© 2026 Kendrow LLC. All rights reserved.</span>
     <span class="legal"><a href="mailto:hello@kendrow.com">hello@kendrow.com</a></span>
-  </div>
-</footer>
-</section>
-
-</main>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
-</svg>
-
+  </footer>
+</div>
 <script>
 (function(){
-  // "Request access": the email goes on Kendrow's waitlist, through the platform (app.kendrow.com accepts it from kendrow.com).
-  var form = document.getElementById('signup'), input = document.getElementById('email'), msg = document.getElementById('formMsg'), btn = form.querySelector('button'), busy = false;
+  'use strict';
+  var KEEP = false;
+  // signed out here: a copy of a profile this browser kept from an earlier session is cleared, as the platform page does on sign-out
+  if (KEEP) try { localStorage.removeItem('kendrow.platform.v1'); } catch (e) {}
+  var d = document, open = d.getElementById('open'), form = d.getElementById('signup'), input = d.getElementById('email'),
+      msg = d.getElementById('formMsg'), send = form.querySelector('button'), busy = false;
+  // the words come in once the type is ready, or after half a second at most
+  var shown = false, show = function(){ if (shown) return; shown = true; requestAnimationFrame(function(){ d.body.classList.remove('boot'); }); };
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(show); setTimeout(show, 500);
+  var say = function(kind, text){ msg.className = 'form-msg' + (kind ? ' ' + kind : ''); msg.textContent = text || ''; };
+  // "Request access" opens into the email field, in the same place
+  open.addEventListener('click', function(){
+    open.hidden = true; form.hidden = false; form.classList.add('opening'); input.focus();
+  });
+  form.addEventListener('animationend', function(){ form.classList.remove('opening'); });
+  // Escape on an empty field puts the button back
+  input.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !input.value && !busy){ form.hidden = true; open.hidden = false; say(); form.classList.remove('err'); open.focus(); }
+  });
+  input.addEventListener('input', function(){ if (form.classList.contains('err')){ form.classList.remove('err'); say(); } });
+  // the email goes on Kendrow's waitlist; the same answer whether or not it was already there
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if (busy) return;
     var v = input.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
-      form.classList.add('err'); msg.className = 'form-msg err'; msg.textContent = 'Enter a valid email address.'; input.focus(); return;
-    }
-    form.classList.remove('err'); msg.className = 'form-msg'; msg.textContent = ''; busy = true; btn.disabled = true;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ form.classList.add('err'); say('err', 'Enter a valid email address.'); input.focus(); return; }
+    form.classList.remove('err'); say(); busy = true; send.disabled = true; send.textContent = 'Sending\u2026';
     fetch('https://app.kendrow.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: v, company: form.company.value }) })
-      .then(function(r){ if (!r.ok) throw new Error(r.status); form.reset(); msg.className = 'form-msg ok'; msg.textContent = 'Thank you. We\u2019ll be in touch.'; })
-      .catch(function(){
-      msg.className = 'form-msg err'; msg.textContent = 'That did not go through. Try again in a moment.';
+      .then(function(r){
+        if (r.status === 429) throw new Error('many');
+        if (!r.ok) throw new Error(String(r.status));
+        form.reset(); form.hidden = true; say('ok', 'Thank you. We\u2019ll be in touch.');
       })
-      .then(function(){ busy = false; btn.disabled = false; });
+      .catch(function(err){
+        say('err', err && err.message === 'many' ? 'Too many tries from here. Try again in an hour.' : 'That did not go through. Try again in a moment.');
+      })
+      .then(function(){ busy = false; send.disabled = false; send.textContent = 'Request access'; });
   });
-  input.addEventListener('input', function(){ if (form.classList.contains('err')){ form.classList.remove('err'); msg.className = 'form-msg'; msg.textContent = ''; } });
 })();
-{
-const $ = s => document.querySelector(s);
-const hero = $('#home'), stage = $('#stage'), copy = $('#copy'), art = $('#art');
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-// the picture sits between the words and the footer: it needs the footer's height
-function layout() { hero.style.setProperty('--band', hero.querySelector('footer').offsetHeight + 'px'); }
-layout();
-addEventListener('resize', layout);
-// the page comes in once the fonts are ready (or after a moment), the ribbon with it
-(document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve())
-  .then(() => requestAnimationFrame(() => { hero.classList.add('in'); document.body.classList.remove('boot'); }));
-// a pointer moves the ribbon a few pixels, eased, as if it hung in the room; never on touch or with motion turned off
-if (!RM && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-  const step = () => { x += (tx - x) * .045; y += (ty - y) * .045; art.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) rotate(${(x * .05).toFixed(3)}deg)`;
-    raf = Math.abs(tx - x) + Math.abs(ty - y) > .05 ? requestAnimationFrame(step) : 0; };
-  addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - .5) * -16; ty = (e.clientY / innerHeight - .5) * -12; if (!raf) raf = requestAnimationFrame(step); }, {passive: true});
-}
-const hdr = $('#hdr');
-addEventListener('scroll', () => {
-  const y = scrollY, h = hero.offsetHeight;
-  hdr.classList.toggle('solid', y > h - 72);
-  if (y < h && innerWidth >= 900) { stage.style.transform = `translateY(${(y * .3).toFixed(1)}px)`; copy.style.opacity = String(clamp(1 - y / (h * .35), 0, 1)); }
-}, {passive: true});
-}
 </script>
 </body>
 </html>
